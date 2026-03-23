@@ -159,11 +159,16 @@ Python dependencies in `requirements.txt` and `pyproject.toml` are all **legitim
 
 ### Recommended Before Production
 
-1. **Add SRI hashes to CDN scripts** — Compute and add `integrity="sha384-..."` attributes to all CDN `<script>` tags. Generate hashes with:
+1. **Add SRI hashes to CDN scripts** (**CodeQL: js/functionality-from-untrusted-source**) — Compute and add `integrity="sha384-..."` attributes to all CDN `<script>` tags. The `crossorigin="anonymous"` attribute has been added as a prerequisite. Generate hashes with:
    ```bash
    curl -s <CDN_URL> | openssl dgst -sha384 -binary | openssl base64 -A
-   # Prepend "sha384-" to the result
+   # Prepend "sha384-" to the result for the integrity attribute
    ```
+   Files requiring SRI hashes:
+   - `ui/viz.html` (3 scripts: Three.js, OrbitControls, Stats.js)
+   - `ui/mobile/src/assets/webview/gaussian-splats.html` (2 scripts: Three.js, OrbitControls)
+   - `ui/components/SensingTab.js` (1 dynamically loaded script: Three.js)
+   - `ui/observatory.html` (importmap — note: SRI not yet supported for importmaps by browsers)
 
 2. **Restrict development defaults for production**:
    - Set `ENVIRONMENT=production`
