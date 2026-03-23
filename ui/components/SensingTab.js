@@ -147,6 +147,7 @@ export class SensingTab {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      script.crossOrigin = 'anonymous';
       script.onload = () => {
         this._threeLoaded = true;
         resolve();
